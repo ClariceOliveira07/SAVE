@@ -12,8 +12,9 @@ class OpenCvImageProcessingService
 {
     /**
      * @return array{
+    *     items: array<int, array{name: string, category: string, estimated_quantity: int, packaging: ?string, confidence: float, expiration_date: ?string, barcode: ?string, label_text: ?string}>,
      *     image: array{width: int, height: int, channels: int, format: string, size_bytes: int},
-     *     processing: array{engine: string, version: string, recognized_foods: bool}
+    *     processing: array{engine: string, version: string, recognized_foods: bool, model: string}
      * }
      */
     public function process(UploadedFile $image): array
@@ -44,6 +45,7 @@ class OpenCvImageProcessingService
 
             if (! $process->isSuccessful()
                 || ! is_array($result)
+                || ! is_array($result['items'] ?? null)
                 || ! is_array($result['image'] ?? null)
                 || ! is_array($result['processing'] ?? null)) {
                 throw new RuntimeException('O processador OpenCV retornou um resultado inválido.');

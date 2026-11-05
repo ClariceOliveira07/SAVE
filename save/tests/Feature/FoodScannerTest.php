@@ -68,8 +68,19 @@ class FoodScannerTest extends TestCase
                     'processing' => [
                         'engine' => 'OpenCV',
                         'version' => '5.0.0',
-                        'recognized_foods' => false,
+                        'recognized_foods' => true,
+                        'model' => 'OpenCV Zoo YOLOX COCO INT8',
                     ],
+                    'items' => [[
+                        'name' => 'Banana',
+                        'category' => 'Frutas',
+                        'estimated_quantity' => 2,
+                        'packaging' => null,
+                        'confidence' => 0.89,
+                        'expiration_date' => null,
+                        'barcode' => null,
+                        'label_text' => null,
+                    ]],
                 ]);
         });
         $user = User::factory()->create();
@@ -77,12 +88,14 @@ class FoodScannerTest extends TestCase
         $this->actingAs($user)
             ->postJson(route('foods.analyze'), ['image' => UploadedFile::fake()->image('banana.jpg')])
             ->assertOk()
-            ->assertJsonPath('items', [])
+            ->assertJsonPath('items.0.name', 'Banana')
+            ->assertJsonPath('items.0.category', 'Frutas')
+            ->assertJsonPath('items.0.estimated_quantity', 2)
             ->assertJsonPath('image.width', 640)
             ->assertJsonPath('image.height', 480)
             ->assertJsonPath('processing.engine', 'OpenCV')
-            ->assertJsonPath('processing.recognized_foods', false)
-            ->assertJsonPath('message', 'Imagem processada com OpenCV. O reconhecimento automático de alimentos ainda não está disponível; adicione os itens manualmente.');
+            ->assertJsonPath('processing.recognized_foods', true)
+            ->assertJsonPath('message', 'Possíveis alimentos detectados. Confira nomes e quantidades antes de adicionar à despensa.');
 
         $this->postJson(route('foods.store'), ['items' => [[
             'name' => 'Banana prata',

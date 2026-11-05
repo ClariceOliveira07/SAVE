@@ -66,7 +66,7 @@
                     </div>
                     <button class="text-button" type="button" data-add-item>+ Adicionar manualmente</button>
                 </div>
-                <p class="results-hint">O OpenCV valida a imagem. Até integrar um modelo de reconhecimento, cadastre os alimentos manualmente.</p>
+                <p class="results-hint">O modelo sugere alimentos e quantidades pela imagem. Revise as sugestões antes de salvar.</p>
                 <div class="processing-state" data-processing hidden><span class="spinner"></span><span>Processando com OpenCV…</span></div>
                 <div class="notice notice-error" data-error role="alert" hidden></div>
                 <div class="notice notice-success" data-success role="status" hidden></div>

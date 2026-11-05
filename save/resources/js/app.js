@@ -242,13 +242,13 @@ if (scanner) {
 			clearItems();
 			result.items.forEach((item) => addItem(item, item.confidence, item.label_text));
 			analyzedFile = selectedFile;
+			successBox.textContent = result.message;
 			if (result.items.length === 0) {
-				successBox.textContent = result.message;
 				if (result.image?.width && result.image?.height) {
 					successBox.textContent += ` (${result.image.width} × ${result.image.height} px)`;
 				}
-				successBox.hidden = false;
 			}
+			successBox.hidden = false;
 		} catch (error) {
 			showError(error.message || 'Falha de comunicação. Tente novamente ou cadastre manualmente.');
 			analyzeButton.disabled = false;

@@ -32,12 +32,15 @@ class AlimentoScannerController extends Controller
 
         try {
             $result = $processor->process($validated['image']);
+            $hasFoodDetections = $result['items'] !== [];
 
             return response()->json([
-                'items' => [],
+                'items' => $result['items'],
                 'image' => $result['image'],
                 'processing' => $result['processing'],
-                'message' => 'Imagem processada com OpenCV. O reconhecimento automático de alimentos ainda não está disponível; adicione os itens manualmente.',
+                'message' => $hasFoodDetections
+                    ? 'Possíveis alimentos detectados. Confira nomes e quantidades antes de adicionar à despensa.'
+                    : 'Imagem processada, mas nenhum alimento compatível foi detectado. Você pode adicionar os itens manualmente.',
             ]);
         } catch (RuntimeException $exception) {
             return response()->json(['message' => $exception->getMessage()], 502);
