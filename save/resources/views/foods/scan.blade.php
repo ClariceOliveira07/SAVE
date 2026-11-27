@@ -54,7 +54,7 @@
                 <p class="camera-message" data-camera-message role="status" aria-live="polite">JPG, PNG ou WEBP · até 10 MB</p>
                 <div class="privacy-note">A imagem é processada localmente pelo OpenCV, armazenada temporariamente em área privada e removida após a análise.</div>
                 <button class="button button-identify" type="button" data-analyze disabled>
-                    <span aria-hidden="true">✳</span> Processar imagem com OpenCV
+                    <span aria-hidden="true">✳</span> Detectar alimentos por categoria
                 </button>
             </section>
 
@@ -66,8 +66,8 @@
                     </div>
                     <button class="text-button" type="button" data-add-item>+ Adicionar manualmente</button>
                 </div>
-                <p class="results-hint">O modelo sugere alimentos e quantidades pela imagem. Revise as sugestões antes de salvar.</p>
-                <div class="processing-state" data-processing hidden><span class="spinner"></span><span>Processando com OpenCV…</span></div>
+                <p class="results-hint">O detector sugere categorias comuns. Revise o nome e a quantidade antes de adicionar à despensa.</p>
+                <div class="processing-state" data-processing hidden><span class="spinner"></span><span>Detectando possíveis alimentos…</span></div>
                 <div class="notice notice-error" data-error role="alert" hidden></div>
                 <div class="notice notice-success" data-success role="status" hidden></div>
                 <div class="empty-results" data-empty-results>

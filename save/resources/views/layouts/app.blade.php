@@ -12,8 +12,8 @@
             <div class="app-frame">
                 <aside class="sidebar">
                     <a class="brand" href="{{ route('pantry.index') }}" aria-label="SAVE, início">
-                        <span class="brand-mark">S</span>
-                        <span class="brand-name">SAVE<span>.</span></span>
+                        <img class="brand-symbol" src="{{ asset('images/save-symbol.png') }}" alt="">
+                        <img class="brand-wordmark" src="{{ asset('images/save-wordmark.png') }}" alt="SAVE. Transforme desperdício em valor.">
                     </a>
                     <div class="sidebar-label">Sua cozinha</div>
                     <nav class="sidebar-nav" aria-label="Navegação principal">
@@ -49,7 +49,8 @@
         @else
             <main class="auth-page">
                 <a class="brand auth-brand" href="{{ route('login') }}" aria-label="SAVE">
-                    <span class="brand-mark">S</span><span class="brand-name">SAVE<span>.</span></span>
+                    <img class="brand-symbol" src="{{ asset('images/save-symbol.png') }}" alt="">
+                    <img class="brand-wordmark" src="{{ asset('images/save-wordmark.png') }}" alt="SAVE. Transforme desperdício em valor.">
                 </a>
                 @yield('content')
                 <p class="auth-footnote">Menos desperdício. Mais cuidado.</p>
